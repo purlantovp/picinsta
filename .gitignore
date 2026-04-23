@@ -1,0 +1,20 @@
+# Model weights and generated images (can be large)
+volumes/models/**
+!volumes/models/**/
+volumes/outputs/*
+volumes/custom_nodes/*
+volumes/sessions/*
+!volumes/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Misc
+.DS_Store
+*.log

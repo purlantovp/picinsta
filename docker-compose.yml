@@ -1,0 +1,59 @@
+services:
+  comfyui:
+    build:
+      context: ./comfyui
+      dockerfile: Dockerfile
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./volumes/models:/app/ComfyUI/models
+      - ./volumes/outputs:/app/ComfyUI/output
+      - ./volumes/custom_nodes:/app/ComfyUI/custom_nodes
+    environment:
+      - COMFYUI_ARGS=--listen 0.0.0.0 --port 8188 --cpu
+    # Uncomment to enable GPU support (requires nvidia-container-toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8188/system_stats"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./volumes/outputs:/app/outputs:ro
+      - ./volumes/sessions:/app/sessions
+    environment:
+      - COMFYUI_URL=http://comfyui:8188
+      - DATABASE_URL=sqlite:///./sessions/picinsta.db
+    depends_on:
+      comfyui:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes: {}
