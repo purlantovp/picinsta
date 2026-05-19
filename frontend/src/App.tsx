@@ -1,20 +1,36 @@
 import { useState } from "react";
 import { useQuery } from "react-query";
-import { getComfyStatus } from "./api/client";
+import { getComfyStatus, getToken, clearToken } from "./api/client";
 import { SessionPanel } from "./components/SessionPanel";
 import { CharacterPanel } from "./components/CharacterPanel";
 import { PromptEditor } from "./components/PromptEditor";
 import { Gallery } from "./components/Gallery";
+import { LoginPage } from "./components/LoginPage";
 
 type SideTab = "sessions" | "characters";
 
 export default function App() {
+  const [authed, setAuthed] = useState(() => !!getToken());
   const [selectedSession, setSelectedSession] = useState<number | null>(null);
   const [sideTab, setSideTab] = useState<SideTab>("sessions");
 
   const { data: status } = useQuery("comfyStatus", getComfyStatus, {
     refetchInterval: 10_000,
+    enabled: authed,
+    retry: false,
+    onError: (err: any) => {
+      if (err?.response?.status === 401) setAuthed(false);
+    },
   });
+
+  if (!authed) {
+    return <LoginPage onLogin={() => setAuthed(true)} />;
+  }
+
+  const handleLogout = () => {
+    clearToken();
+    setAuthed(false);
+  };
 
   return (
     <div className="flex h-screen overflow-hidden">
@@ -23,10 +39,19 @@ export default function App() {
         {/* Logo + status */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
           <span className="font-bold text-lg tracking-tight">PicInsta</span>
-          <span
-            title="ComfyUI status"
-            className={`h-2 w-2 rounded-full ${status?.online ? "bg-green-500" : "bg-red-500"}`}
-          />
+          <div className="flex items-center gap-2">
+            <span
+              title="ComfyUI status"
+              className={`h-2 w-2 rounded-full ${status?.online ? "bg-green-500" : "bg-red-500"}`}
+            />
+            <button
+              onClick={handleLogout}
+              title="Sign out"
+              className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
 
         {/* Tab switcher */}

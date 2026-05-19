@@ -1,0 +1,16 @@
+{
+    "Comfy.InstalledVersion": "1.42.15",
+    "Comfy.WorkflowActions.SeenItems": [
+        "enter-app-mode",
+        "enter-builder-mode"
+    ],
+    "Comfy.Queue.History.Expanded": true,
+    "Comfy.TutorialCompleted": true,
+    "Comfy.Templates.SortBy": "default",
+    "Comfy.Templates.SelectedUseCases": [],
+    "Comfy.Templates.SelectedRunsOn": [],
+    "Comfy.RightSidePanel.IsOpen": false,
+    "Comfy.Templates.SelectedModels": [],
+    "Comfy.ColorPalette": "light",
+    "Comfy.VueNodes.Enabled": true
+}

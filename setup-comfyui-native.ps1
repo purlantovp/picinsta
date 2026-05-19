@@ -92,7 +92,7 @@ $runScript = @"
 @echo off
 call "$InstallDir\venv\Scripts\activate.bat"
 cd /d "$InstallDir\ComfyUI"
-python main.py --listen 0.0.0.0 --port 8188 --directml
+python main.py --listen 0.0.0.0 --port 8187 --directml
 "@
 $runScript | Set-Content "$InstallDir\run-comfyui.bat"
 
@@ -105,7 +105,7 @@ Write-Host ""
 Write-Host "Or run manually:"
 Write-Host "  & '$InstallDir\venv\Scripts\activate.ps1'"
 Write-Host "  cd '$InstallDir\ComfyUI'"
-Write-Host "  python main.py --listen 0.0.0.0 --port 8188 --directml"
+Write-Host "  python main.py --listen 0.0.0.0 --port 8187 --directml"
 Write-Host ""
-Write-Host "ComfyUI will be available at http://localhost:8188"
+Write-Host "ComfyUI will be available at http://localhost:8187"
 Write-Host "Models/outputs are shared with your Docker setup in c:\Git\picinsta\volumes"

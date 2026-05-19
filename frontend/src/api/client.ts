@@ -2,6 +2,34 @@ import axios from "axios";
 
 export const api = axios.create({ baseURL: "/api" });
 
+const TOKEN_KEY = "picinsta_token";
+
+export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const setToken = (token: string) => localStorage.setItem(TOKEN_KEY, token);
+export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+// Attach token to every request
+api.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// On 401, clear token so the app re-renders the login screen
+api.interceptors.response.use(
+  (r) => r,
+  (err) => {
+    if (err.response?.status === 401) clearToken();
+    return Promise.reject(err);
+  }
+);
+
+export const login = (username: string, password: string) =>
+  api.post<{ token: string }>("/auth/login", { username, password }).then((r) => {
+    setToken(r.data.token);
+    return r.data.token;
+  });
+
 export interface Character {
   id: number;
   name: string;

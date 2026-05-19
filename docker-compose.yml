@@ -4,24 +4,27 @@ services:
       context: ./comfyui
       dockerfile: Dockerfile
     ports:
-      - "8188:8188"
+      - "8187:8187"
     volumes:
       - ./volumes/models:/app/ComfyUI/models
       - ./volumes/outputs:/app/ComfyUI/output
       - ./volumes/custom_nodes:/app/ComfyUI/custom_nodes
+      - ./volumes/user:/app/ComfyUI/user
+      - ./volumes/input:/app/ComfyUI/input
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - "44"   # video
+      - "992"  # render
     environment:
-      - COMFYUI_ARGS=--listen 0.0.0.0 --port 8188 --cpu
-    # Uncomment to enable GPU support (requires nvidia-container-toolkit)
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: 1
-    #           capabilities: [gpu]
+      - COMFYUI_ARGS=--listen 0.0.0.0 --port 8187 --enable-assets --fp32-vae --lowvram --use-split-cross-attention
+      - HSA_OVERRIDE_GFX_VERSION=10.3.0
+      - OMP_NUM_THREADS=16
+      - MKL_NUM_THREADS=16
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8188/system_stats"]
+      test: ["CMD", "curl", "-f", "http://localhost:8187/system_stats"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -37,8 +40,11 @@ services:
       - ./volumes/outputs:/app/outputs:ro
       - ./volumes/sessions:/app/sessions
     environment:
-      - COMFYUI_URL=http://comfyui:8188
+      - COMFYUI_URL=http://comfyui:8187
       - DATABASE_URL=sqlite:///./sessions/picinsta.db
+      - AUTH_USERNAME=admin
+      - AUTH_PASSWORD=changeme
+      - JWT_SECRET=change-me-in-production
     depends_on:
       comfyui:
         condition: service_healthy
@@ -50,8 +56,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
-    environment:
-      - VITE_API_URL=http://localhost:8000
     depends_on:
       - backend
     restart: unless-stopped

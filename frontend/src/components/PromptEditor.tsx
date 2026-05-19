@@ -32,7 +32,7 @@ export function PromptEditor({ sessionId }: Props) {
 
   useEffect(() => {
     if (sessionId) {
-      const sess = sessions.find((s: { id: number; character?: { trigger_words?: string; default_negative?: string } }) => s.id === sessionId);
+      const sess = sessions.find((s) => s.id === sessionId);
       const char = sess?.character;
       if (char) {
         setForm((f) => ({
@@ -42,7 +42,7 @@ export function PromptEditor({ sessionId }: Props) {
         }));
       }
     }
-  }, [sessionId]);
+  }, [sessionId, sessions]);
 
   const mut = useMutation(
     (req: GenerateRequest) => generate(req),

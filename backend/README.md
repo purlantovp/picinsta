@@ -14,7 +14,7 @@ A FastAPI backend that bridges a front-end client with a local [ComfyUI](https:/
 ## Requirements
 
 - Python 3.11+
-- A running [ComfyUI](https://github.com/comfyanonymous/ComfyUI) instance (default: `http://comfyui:8188`)
+- A running [ComfyUI](https://github.com/comfyanonymous/ComfyUI) instance (default: `http://comfyui:8187`)
 
 ### Required ComfyUI models
 
@@ -65,7 +65,7 @@ Settings are loaded from environment variables or a `.env` file:
 
 | Variable       | Default                                      | Description                    |
 | -------------- | -------------------------------------------- | ------------------------------ |
-| `COMFYUI_URL`  | `http://comfyui:8188`                        | Base URL of the ComfyUI server |
+| `COMFYUI_URL`  | `http://comfyui:8187`                        | Base URL of the ComfyUI server |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./sessions/picinsta.db` | SQLAlchemy async database URL  |
 
 ## API Overview

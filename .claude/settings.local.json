@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(k, v.get\\('class_type','?'\\)\\) for k,v in d.items\\(\\)]\")",
+      "Read(//dev/**)",
+      "Bash(lspci)",
+      "Read(//dev/dri/**)",
+      "Bash(rocminfo)",
+      "Bash(dpkg -l)",
+      "Bash(lsmod)",
+      "Bash(dmesg)",
+      "Bash(lsmod | grep -E 'amdgpu|kfd' && ls /dev/dri/ 2>/dev/null && cat /proc/cmdline)",
+      "Read(//proc/**)",
+      "Bash(cat /proc/cmdline; lspci | grep -i vga; lspci | grep -i amd; ls /sys/module/ | grep amd; dmesg | grep -i 'amdgpu\\\\|kfd' 2>/dev/null | tail -20)",
+      "Read(//sys/module/**)",
+      "Read(//sys/devices/pci0000:00/0000:00:08.1/0000:30:00.0/simple-framebuffer.0/**)",
+      "Read(//sys/bus/pci/drivers/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(sudo -S python3 -c ' *)"
+    ]
+  }
+}

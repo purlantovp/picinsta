@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 import json
 import httpx
@@ -6,6 +7,8 @@ from database import settings
 
 
 BASE = settings.comfyui_url
+
+GENERATION_TIMEOUT = 600.0  # seconds
 
 
 def _txt2img_workflow(
@@ -97,14 +100,17 @@ async def get_image_bytes(
 async def wait_for_completion(prompt_id: str, client_id: str) -> list[str]:
     """Stream WebSocket until the prompt finishes, return output image filenames."""
     ws_url = BASE.replace("http://", "ws://").replace("https://", "wss://")
-    async with websockets.connect(f"{ws_url}/ws?clientId={client_id}") as ws:
+
+    async def _listen(ws):
         async for raw in ws:
-            # ComfyUI sends binary preview frames — skip them
             if isinstance(raw, bytes):
                 continue
             msg = json.loads(raw)
             if msg.get("type") == "executing" and msg["data"].get("node") is None:
-                break
+                return
+
+    async with websockets.connect(f"{ws_url}/ws?clientId={client_id}") as ws:
+        await asyncio.wait_for(_listen(ws), timeout=GENERATION_TIMEOUT)
 
     history = await get_history(prompt_id)
     images = []
