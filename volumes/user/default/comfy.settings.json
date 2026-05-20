@@ -4,13 +4,21 @@
         "enter-app-mode",
         "enter-builder-mode"
     ],
-    "Comfy.Queue.History.Expanded": true,
+    "Comfy.Queue.History.Expanded": false,
     "Comfy.TutorialCompleted": true,
     "Comfy.Templates.SortBy": "default",
     "Comfy.Templates.SelectedUseCases": [],
     "Comfy.Templates.SelectedRunsOn": [],
     "Comfy.RightSidePanel.IsOpen": false,
     "Comfy.Templates.SelectedModels": [],
-    "Comfy.ColorPalette": "light",
-    "Comfy.VueNodes.Enabled": true
+    "Comfy.ColorPalette": "dark",
+    "Comfy.VueNodes.Enabled": true,
+    "Comfy.Extension.Disabled": [
+        "pysssss.Locking",
+        "pysssss.SnapToGrid",
+        "pysssss.FaviconStatus",
+        "KJNodes.browserstatus"
+    ],
+    "Comfy.Load3D.3DViewerEnable": true,
+    "Comfy.DevMode": true
 }
