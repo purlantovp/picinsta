@@ -4,7 +4,7 @@
         "enter-app-mode",
         "enter-builder-mode"
     ],
-    "Comfy.Queue.History.Expanded": false,
+    "Comfy.Queue.History.Expanded": true,
     "Comfy.TutorialCompleted": true,
     "Comfy.Templates.SortBy": "default",
     "Comfy.Templates.SelectedUseCases": [],
